@@ -1,0 +1,248 @@
+/* to do => update font */
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Roboto", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: radial-gradient(#080d17, #0f1421);
+  color: #fbfcff;
+  min-height: 100vh;
+}
+
+#content {
+  max-width: 60rem;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: radial-gradient(#0f1421, #141b2c);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+h1 {
+  font-family: "Roboto", serif;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fbfcff;
+  text-shadow: 0 0 4px rgba(35, 34, 34, 0.4);
+  font-size: 3.2rem;
+  margin: 0;
+}
+
+h1 em {
+  font-style: normal;
+  color: #10e8dd;
+}
+
+header p {
+  font-size: 1.2rem;
+  margin: 0;
+  text-align: center;
+  color: #afbcdb;
+}
+
+#player {
+  text-align: center;
+}
+
+#player h2 {
+  color: #fbfcff;
+}
+
+#player h2 span {
+  color: #10e8dd;
+}
+
+#player p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+
+#player input {
+  min-height: 38px;
+  font: inherit;
+  border: 1px solid #3d4c6a;
+  background-color: #0f1421;
+  border-radius: 4px;
+  padding: 0.5rem;
+  color: #afbcdb;
+}
+
+/* To do => style input focus */
+#player input:focus-visible {
+  outline: 1px solid #7d2ce5;
+}
+
+#player button {
+  min-height: 38px;
+  cursor: pointer;
+  font: inherit;
+  background-color: #7d2ce5;
+  border: 1px solid #7d2ce5;
+  padding: 0.5rem 1rem;
+  color: #fbfcff;
+  border-radius: 4px;
+}
+
+#player button:hover {
+  border: 1px solid #7d2ce5;
+  background-color: #5918ab;
+  color: #afbcdb;
+}
+
+#challenges {
+  max-width: 50rem;
+  margin: 3rem auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.challenge {
+  width: 22rem;
+  width: "100%";
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  margin: 2rem auto;
+  color: #221c18;
+  backdrop-filter: blur(12px);
+  background: linear-gradient(rgba(77, 248, 223, 0.8), rgba(77, 240, 248, 0.8));
+  box-shadow: 0 2px 8px rgba(35, 34, 34, 0.6);
+  border-radius: 6px;
+}
+
+.challenge button {
+  margin-top: 1rem;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid #fbfcff;
+  border-radius: 4px;
+  background: #fbfcff;
+  color: #0f1421;
+  font-weight: 600;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.challenge button:hover {
+  opacity: 0.9;
+  background: #fbfcff;
+  border: 1px solid rgba(77, 248, 223, 0.5);
+  color: #1f273b;
+}
+
+.challenge h2 {
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
+  color: #221c18;
+}
+
+.challenge-time {
+  border: 1px solid #46cebe;
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  margin: 0.5rem;
+}
+
+.challenge .active {
+  animation: flash 1s infinite;
+}
+
+/* to do=> style modal */
+.result-modal {
+  border: none;
+  border-radius: 8px;
+  padding: 2rem;
+  color: #fbfcff;
+  /* backdrop-filter: blur(12px); */
+  background-color: #0f1421;
+}
+
+.result-modal[open] {
+  animation: slide-in-from-top 0.35s ease-out;
+}
+
+.result-modal::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.result-modal h2 {
+  font-family: "Handjet", monospace;
+  margin: 0 0 0.25rem 0;
+  font-size: 3rem;
+  text-transform: uppercase;
+  color: #10e8dd;
+}
+
+.result-modal progress {
+  width: 100%;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: #10e8dd;
+}
+
+.result-modal p {
+  margin: 0.5rem 0;
+  font-size: 1.2rem;
+}
+
+.result-modal p strong {
+  color: #10e8dd;
+}
+
+.result-modal form {
+  text-align: right;
+}
+
+.result-modal button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background-color: #7d2ce5;
+  border: 1px solid #7d2ce5;
+  color: #edfcfa;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.result-modal button:hover {
+  background-color: #5918ab;
+  opacity: 0.8;
+}
+
+@keyframes slide-in-from-top {
+  0% {
+    transform: translateY(-15%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes flash {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
