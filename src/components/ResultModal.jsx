@@ -1,8 +1,9 @@
 import { forwardRef, useImperativeHandle, useRef } from "react";
+import { createPortal } from "react-dom";
 
 // in React 19 we no longer need to use forwardRef here but I'm using it for example
 const ResultModal = forwardRef(function ResultModal(
-  { result, targetTime, timeRemaining, onReset },
+  { targetTime, timeRemaining, onReset },
   ref
 ) {
   const dialog = useRef();
@@ -21,7 +22,7 @@ const ResultModal = forwardRef(function ResultModal(
     };
   });
 
-  return (
+  return createPortal(
     <dialog
       className="result-modal"
       ref={dialog}
@@ -40,7 +41,9 @@ const ResultModal = forwardRef(function ResultModal(
       <form method="dialog" onSubmit={onReset}>
         <button>Close</button>
       </form>
-    </dialog>
+    </dialog>,
+    // render the modal in the div with id modal so that it renders nearer the root in the modal div
+    document.getElementById("modal")
   );
 });
 

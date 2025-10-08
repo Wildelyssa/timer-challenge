@@ -76,7 +76,6 @@ header p {
   color: #afbcdb;
 }
 
-/* To do => style input focus */
 #player input:focus-visible {
   outline: 1px solid #7d2ce5;
 }
@@ -161,13 +160,11 @@ header p {
   animation: flash 1s infinite;
 }
 
-/* to do=> style modal */
 .result-modal {
   border: none;
   border-radius: 8px;
   padding: 2rem;
   color: #fbfcff;
-  /* backdrop-filter: blur(12px); */
   background-color: #0f1421;
 }
 
@@ -180,7 +177,7 @@ header p {
 }
 
 .result-modal h2 {
-  font-family: "Handjet", monospace;
+  font-family: "Roboto", serif;
   margin: 0 0 0.25rem 0;
   font-size: 3rem;
   text-transform: uppercase;
